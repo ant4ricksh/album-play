@@ -123,6 +123,12 @@ body {
   animation: vd-shimmer 1.4s linear infinite;
 }
 
+/* Windows High Contrast / forced-colors: keep glass surfaces readable. */
+@media (forced-colors: active) {
+  .vd-glass, .vd-glass-soft { border: 1px solid CanvasText; backdrop-filter: none; }
+  :focus-visible { outline: 2px solid Highlight; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .vd-rise, .vd-skeleton { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
