@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+/* Reference style: blue gradient (navy -> blue -> pale) with slight
+   Eclipse 2 frosted glass — translucent white, blur/saturate, thin light
+   edge, soft inner highlight. Same look in both system modes. */
+:root {
+  color-scheme: light;
+  --bg: #7fb0dd;
+  --surface: rgba(255, 255, 255, 0.6);
+  --surface-2: rgba(255, 255, 255, 0.55);
+  --surface-3: rgba(255, 255, 255, 0.92);
+  --text: #101c2c;
+  --dim: #52657c;
+  --faint: #7d90a8;
+  --border: rgba(16, 44, 84, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.65);
+  --accent: #0a0c10;
+  --accent-2: #1d5fc4;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --on-accent: #ffffff;
+  --success: #047857;
+  --danger-bg: rgba(244, 63, 94, 0.08);
+  --danger-border: rgba(244, 63, 94, 0.28);
+  --danger-text: #be123c;
+  --radius: 28px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --glass-shadow: 0 24px 48px -24px rgba(10, 42, 92, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #7fb0dd;
+    --surface: rgba(255, 255, 255, 0.6);
+    --text: #101c2c;
+    --dim: #52657c;
+    --border: rgba(16, 44, 84, 0.09);
+    --accent: #0a0c10;
+    --on-accent: #ffffff;
+  }
+}
+
+/* Fixed gradient backdrop: navy top, blue middle, pale bottom. */
+.vd-gradient {
+  background: linear-gradient(180deg,
+    #04122b 0%, #0a2a5c 30%, #2f6db3 55%, #8fbde4 78%, #e8f2fa 100%);
+}
+/* Slight frosted glass (Eclipse 2 treatment). */
+.vd-glass {
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--glass-shadow);
+}
+.vd-glass-soft {
+  background: var(--surface-2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+  }
+}
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(37, 99, 235, 0.3); }
+
+@keyframes vd-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.vd-rise { animation: vd-rise 420ms var(--ease-out) both; }
+
+@keyframes vd-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.vd-skeleton {
+  background: linear-gradient(100deg, rgba(255,255,255,0.45) 40%, rgba(255,255,255,0.85) 50%, rgba(255,255,255,0.45) 60%);
+  background-size: 200% 100%;
+  animation: vd-shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-rise, .vd-skeleton { animation: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
