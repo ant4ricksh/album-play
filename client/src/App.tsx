@@ -1,16 +1,16 @@
-import { playerFor, streamOnly } from "../../server/src/providers";
+import { playerFor, streamOnly } from "../../server/src/providers.js";
 import { useEffect, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { SafeAreaTopScrim } from "./shim";
-import { actionFields } from "./shim";
-import type { Actions } from "../../server/src/actions";
+import { SafeAreaTopScrim } from "./shim.js";
+import { actionFields } from "./shim.js";
+import type { Actions } from "../../server/src/actions.js";
 import {
   AlertTriangle, Check, ChevronRight, ClipboardPaste, Copy,
   Download, ExternalLink, Film, History, Home, Loader2, Play,
   RotateCcw, Trash2, Volume2, X,
 } from "lucide-react";
-import { Preview, idle, playable } from "./preview";
-import { api, type ApiResponse } from "./api";
+import { Preview, idle, playable } from "./preview.js";
+import { api, type ApiResponse } from "./api.js";
 
 const FIELDS = actionFields<typeof Actions>();
 

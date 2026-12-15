@@ -1,5 +1,5 @@
-import { isManifest, isVidaraHost, playerFor, shareFor, streamOnly } from "./providers";
-import { defineAction, z, type ActionsModule } from "./sdk";
+import { isManifest, isVidaraHost, playerFor, shareFor, streamOnly } from "./providers.js";
+import { defineAction, z, type ActionsModule } from "./sdk.js";
 
 // Base64 helper for preview chunks (no Buffer dependency).
 function toBase64(bytes: Uint8Array): string {

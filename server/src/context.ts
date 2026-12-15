@@ -7,7 +7,7 @@
 // Preview blobs: whole-file preview fallback cached in memory and served
 // back through /api/actions?blob=... by the same function. The primary
 // preview path streams byte-range chunks and needs no storage.
-import type { ActionContext, BlobStore } from "./sdk";
+import type { ActionContext, BlobStore } from "./sdk.js";
 
 type CachedBlob = {
   key: string;

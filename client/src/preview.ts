@@ -1,6 +1,6 @@
-import { isManifest } from "../../server/src/providers";
-import { api, type ApiResponse } from "./api";
-import { MediaPipeline, mediaConstructor } from "./media";
+import { isManifest } from "../../server/src/providers.js";
+import { api, type ApiResponse } from "./api.js";
+import { MediaPipeline, mediaConstructor } from "./media.js";
 
 type Info = ApiResponse<typeof api, "previewInfo">;
 type Video = ApiResponse<typeof api, "fetchVideos">["groups"][number]["videos"][number];

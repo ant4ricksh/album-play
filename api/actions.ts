@@ -2,8 +2,8 @@
 //   POST /api/actions        { action, args } -> typed JSON result
 //   GET  /api/actions?blob=… whole-file preview fallback (Range supported)
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { Actions } from "../server/src/actions";
-import { ctx, getCachedBlob } from "../server/src/context";
+import { Actions } from "../server/src/actions.js";
+import { ctx, getCachedBlob } from "../server/src/context.js";
 
 export const config = { maxDuration: 60 };
 

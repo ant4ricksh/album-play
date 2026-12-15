@@ -4,6 +4,8 @@
 
 Album Play is a clean, glassy little web app for grabbing videos from public links — a direct MP4, a page with a video on it, a whole album page full of clips, or a share link from a supported host. No sign-up, no clutter: one paste box, one button, your videos.
 
+**▶ Live: [alplay.vercel.app](https://alplay.vercel.app)**
+
 ![Album Play — clean glass UI](docs/screenshot.png)
 
 ## ✨ Features
