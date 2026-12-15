@@ -25,7 +25,7 @@ await build({
 fs.copyFileSync(path.join(root, "client/index.html"), path.join(out, "index.html"));
 
 // Static files served as-is from the site root.
-for (const name of ["favicon.svg", "manifest.webmanifest"]) {
+for (const name of ["favicon.svg", "manifest.webmanifest", "robots.txt", "sitemap.xml"]) {
   fs.copyFileSync(path.join(root, "client", name), path.join(out, name));
 }
 
