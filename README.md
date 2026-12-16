@@ -6,7 +6,7 @@ Album Play is a clean, glassy little web app for grabbing videos from public lin
 
 **▶ Live: [alplay.vercel.app](https://alplay.vercel.app)**
 
-[![CI](https://github.com/mard69/album-play/actions/workflows/ci.yml/badge.svg)](https://github.com/mard69/album-play/actions/workflows/ci.yml)
+[![CI](https://github.com/ant4ricksh/album-play/actions/workflows/ci.yml/badge.svg)](https://github.com/ant4ricksh/album-play/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
