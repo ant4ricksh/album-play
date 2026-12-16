@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security issues privately via GitHub's
-[private vulnerability reporting](https://github.com/mard69/album-play/security/advisories/new)
+[private vulnerability reporting](https://github.com/ant4ricksh/album-play/security/advisories/new)
 instead of opening a public issue. You'll get a response as soon as possible.
 
 ## Scope notes
