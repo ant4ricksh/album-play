@@ -340,6 +340,8 @@ export function App() {
   const queryClient = useQueryClient();
   const [input, setInput] = useState("");
   const [inputError, setInputError] = useState("");
+  const [dragging, setDragging] = useState(false);
+  const linkCount = (input.match(/https?:\/\/\S+/g) ?? []).length;
   const [groups, setGroups] = useState<Group[]>([]);
   const history = useQuery({ queryKey: ["history"], queryFn: () => api.listHistory({}) });
   const [localHistory, setLocalHistory] = useState<HistoryItem[]>(loadLocalHistory);
@@ -401,15 +403,33 @@ export function App() {
         {/* Hero + composer */}
         <section className="pt-2 sm:pt-4">
           <h1 className="sr-only">Download any video</h1>
-          <div className="vd-glass rounded-[32px] p-4 sm:p-5">
+          <div
+            onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+            onDragLeave={() => setDragging(false)}
+            onDrop={(e) => {
+              e.preventDefault();
+              setDragging(false);
+              const dropped = e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain");
+              if (dropped.trim()) { setInput(dropped.trim()); setInputError(""); }
+            }}
+            className={`vd-glass rounded-[32px] p-4 transition-shadow duration-200 sm:p-5 ${dragging ? "shadow-[0_0_0_4px_rgba(37,99,235,0.45)]" : ""}`}>
             <div className="relative pb-3 pt-1">
-              <p className="text-center text-[15px] font-medium text-[var(--dim)]">Paste link</p>
+              {input && (
+                <button type="button" onClick={() => { setInput(""); setInputError(""); }} aria-label="Clear link"
+                  className="absolute left-0 top-0 inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-[13px] font-semibold text-[var(--dim)] transition-colors hover:bg-white/50 hover:text-[var(--text)]">
+                  <X size={14} aria-hidden /> Clear
+                </button>
+              )}
+              <p className="text-center text-[15px] font-medium text-[var(--dim)]">
+                {dragging ? "Drop it!" : linkCount > 1 ? `${linkCount} links` : "Paste link"}
+              </p>
               <button type="button" onClick={pasteFromClipboard} aria-label="Paste from clipboard"
                 className="absolute right-0 top-0 inline-flex min-h-9 items-center gap-1 rounded-full px-2.5 text-[13px] font-semibold text-[var(--accent-2)] transition-colors hover:bg-white/50">
                 <ClipboardPaste size={14} aria-hidden /> Paste
               </button>
             </div>
             <textarea {...FIELDS.fetchVideos.urlsText} id="links" aria-label="Video or album link" value={input} onChange={(e) => setInput(e.target.value)} rows={2}
+              onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); submit(); } }}
               placeholder={"Video or album link"}
               className={`w-full resize-y rounded-[24px] border border-white/70 bg-white/65 p-4 font-mono text-[15px] leading-relaxed text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] outline-none transition-[border-color,box-shadow] duration-200 ${EASE} placeholder:font-sans placeholder:text-[var(--faint)] focus:border-[rgba(37,99,235,0.45)] focus:shadow-[0_0_0_4px_rgba(37,99,235,0.14)]`} />
             {inputError && (
@@ -423,6 +443,9 @@ export function App() {
                 ? <><Loader2 size={18} className="animate-spin" aria-hidden /> Fetching…</>
                 : <>Fetch videos</>}
             </button>
+            <p className="mt-2.5 text-center text-xs font-medium text-[var(--faint)]">
+              Drop a link anywhere here · Ctrl/⌘ + Enter to fetch
+            </p>
             {fetchMut.isError && (
               <p role="alert" className="mt-2.5 flex items-center gap-2 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--danger-text)]">
                 <AlertTriangle size={15} className="shrink-0" aria-hidden />
