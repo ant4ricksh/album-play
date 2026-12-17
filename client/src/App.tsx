@@ -375,15 +375,28 @@ export function App() {
   const delMut = useMutation({ mutationFn: (id: number) => api.deleteHistory({ id }), onSuccess: invalidate, onError: () => {} });
   const clearMut = useMutation({ mutationFn: () => api.clearHistory({}), onSuccess: invalidate, onError: () => {} });
 
-  const submit = () => {
-    if (!input.trim()) { setInputError("Paste a link first."); return; }
+  const submit = (text?: string) => {
+    const value = (text ?? input).trim();
+    if (!value) { setInputError("Paste a link first."); return; }
+    if (fetchMut.isPending) return;
     setInputError("");
-    fetchMut.mutate(input.trim());
+    fetchMut.mutate(value);
+  };
+  // Paste/drop a link and it fetches itself — no button tap needed.
+  const autoFetch = (incoming: string) => {
+    const pasted = incoming.trim();
+    if (!pasted || !/https?:\/\//.test(pasted)) return false;
+    const combined = input.trim() && !input.includes(pasted)
+      ? `${input.trim()}\n${pasted}`
+      : pasted;
+    setInput(combined);
+    submit(combined);
+    return true;
   };
   const pasteFromClipboard = async () => {
     try {
       const text = await navigator.clipboard.readText();
-      if (text) { setInput(text); setInputError(""); }
+      if (text) { if (!autoFetch(text)) { setInput(text); setInputError(""); } }
       else setInputError("Clipboard is empty.");
     } catch { setInputError("Long-press the box and tap Paste."); }
   };
@@ -410,7 +423,7 @@ export function App() {
               e.preventDefault();
               setDragging(false);
               const dropped = e.dataTransfer.getData("text/uri-list") || e.dataTransfer.getData("text/plain");
-              if (dropped.trim()) { setInput(dropped.trim()); setInputError(""); }
+              if (dropped.trim() && !autoFetch(dropped)) { setInput(dropped.trim()); setInputError(""); }
             }}
             className={`vd-glass rounded-[32px] p-4 transition-shadow duration-200 sm:p-5 ${dragging ? "shadow-[0_0_0_4px_rgba(37,99,235,0.45)]" : ""}`}>
             <div className="relative pb-3 pt-1">
@@ -430,6 +443,10 @@ export function App() {
             </div>
             <textarea {...FIELDS.fetchVideos.urlsText} id="links" aria-label="Video or album link" value={input} onChange={(e) => setInput(e.target.value)} rows={2}
               onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); submit(); } }}
+              onPaste={(e) => {
+                const pasted = e.clipboardData.getData("text");
+                if (pasted && autoFetch(pasted)) e.preventDefault();
+              }}
               placeholder={"Video or album link"}
               className={`w-full resize-y rounded-[24px] border border-white/70 bg-white/65 p-4 font-mono text-[15px] leading-relaxed text-[var(--text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] outline-none transition-[border-color,box-shadow] duration-200 ${EASE} placeholder:font-sans placeholder:text-[var(--faint)] focus:border-[rgba(37,99,235,0.45)] focus:shadow-[0_0_0_4px_rgba(37,99,235,0.14)]`} />
             {inputError && (
@@ -437,14 +454,14 @@ export function App() {
                 <AlertTriangle size={15} className="shrink-0" aria-hidden /> {inputError}
               </p>
             )}
-            <button type="button" onClick={submit} disabled={fetchMut.isPending}
+            <button type="button" onClick={() => submit()} disabled={fetchMut.isPending}
               className={`${BTN_PRIMARY} mt-3 min-h-[54px] w-full text-base font-semibold`}>
               {fetchMut.isPending
                 ? <><Loader2 size={18} className="animate-spin" aria-hidden /> Fetching…</>
                 : <>Fetch videos</>}
             </button>
             <p className="mt-2.5 text-center text-xs font-medium text-[var(--faint)]">
-              Drop a link anywhere here · Ctrl/⌘ + Enter to fetch
+              Paste or drop a link — it fetches itself · Ctrl/⌘ + Enter also works
             </p>
             {fetchMut.isError && (
               <p role="alert" className="mt-2.5 flex items-center gap-2 rounded-2xl border border-[var(--danger-border)] bg-[var(--danger-bg)] px-3.5 py-2.5 text-sm font-medium text-[var(--danger-text)]">

@@ -6,6 +6,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Auto-fetch on paste/drop: pasting a link (or tapping Paste, or dropping
+  one) starts fetching immediately, no button tap needed.
 - Drag-and-drop a link onto the composer (with a "Drop it!" highlight),
   a Clear button, a live link count for multi-link pastes, and
   Ctrl/⌘ + Enter to fetch.
