@@ -33,5 +33,14 @@
     "test": "node --test tests/providers.test.mjs"
   },
   "type": "module",
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "homepage": "https://alplay.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ant4ricksh/album-play.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ant4ricksh/album-play/issues"
+  },
+  "author": "Antaricksh Dev (https://github.com/ant4ricksh)"
 }

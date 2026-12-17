@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- Drag-and-drop a link onto the composer (with a "Drop it!" highlight),
+  a Clear button, a live link count for multi-link pastes, and
+  Ctrl/⌘ + Enter to fetch.
 - Installable web app manifest, favicon file, and social-share (Open Graph /
   Twitter) meta tags.
 - Provider/share-link detection tests, CI (typecheck + test + build), and
