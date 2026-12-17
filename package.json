@@ -6,7 +6,7 @@
     "react": "19.2.5",
     "react-dom": "19.2.5",
     "shaka-player": "5.3.8",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "description": "Album Play \u2014 paste a public video or album link, preview it in the page, and download the files you want.",
   "devDependencies": {
